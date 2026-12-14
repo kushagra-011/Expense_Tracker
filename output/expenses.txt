@@ -1,0 +1,6 @@
+34 bus fare
+50 entry fee
+37 bus fare
+2121 2345
+300 bus fare
+3434 2
