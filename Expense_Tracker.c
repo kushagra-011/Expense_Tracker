@@ -28,16 +28,16 @@ static enum input_status read_line(char *input, int capacity, FILE *source) {
         return INPUT_OK;
     }
 
-    int character = fgetc(source);
+    int character=fgetc(source);
     if (character == '\n') {
         return INPUT_OK;
     }
-    if (character == EOF) {
+    if (character==EOF) {
         return ferror(source) ? INPUT_END : INPUT_OK;
     }
 
     do {
-        character = fgetc(source);
+        character=fgetc(source);
     } while (character != '\n' && character != EOF);
     return INPUT_TOO_LONG;
 }
@@ -166,15 +166,15 @@ static void prompt_for_expense(void) {
 }
 
 void list_expense(){
-    int i=0;
+    int j=0;
     if(count==0){
         puts("No Entries Yet");
     }
-    while(i!=count){
-        printf("%s",arr[i].des);
+    while(j!=count){
+        printf("%s",arr[j].des);
         printf(": $");
-        printf("%.2f\n",arr[i].amount_in_cents/100.0);
-        i++;
+        printf("%.2f\n",arr[j].amount_in_cents/100.0);
+        j++;
     }
 }
 
@@ -191,10 +191,10 @@ void total_expense(){
 
 int main(){
     load_expenses();
-    struct tracker lunch;
-    lunch.amount_in_cents=1205;
-    float total=lunch.amount_in_cents/100.0;
-    printf("%.2f",total);
+    // struct tracker lunch;
+    // lunch.amount_in_cents=1205;
+    // float total=lunch.amount_in_cents/100.0;
+    // printf("%.2f",total);
     printf("\n1. Add Expense\n2. List Expense\n3. Show Total\n4. Exit\n");
     char input[64];
     while(1){

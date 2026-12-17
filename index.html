@@ -89,59 +89,6 @@
         <p id="notice" role="status"></p>
     </main>
 
-    <script>
-        const form = document.querySelector('#expense-form');
-        const description = document.querySelector('#description');
-        const amount = document.querySelector('#amount');
-        const notice = document.querySelector('#notice');
-        const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-        const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
-        const today = document.querySelector('#today');
-        today.textContent = date.format(new Date());
-
-        const storageKey = 'personal-expenses-v1';
-        let expenses = [];
-        try {
-            expenses = JSON.parse(localStorage.getItem(storageKey) || '[]');
-        } catch {
-            notice.textContent = 'Could not load saved expenses. New entries will only appear in this tab.';
-        }
-
-        function renderExpenses() {
-            const list = document.querySelector('#expenses');
-            list.replaceChildren();
-            let total = 0;
-            for (const expense of expenses) {
-                const row = list.insertRow();
-                row.insertCell().textContent = expense.description;
-                row.insertCell().textContent = expense.date;
-                row.insertCell().textContent = currency.format(expense.cents / 100);
-                total += expense.cents;
-            }
-            document.querySelector('#empty').hidden = expenses.length > 0;
-            document.querySelector('#total').value = currency.format(total / 100);
-        }
-
-        form.addEventListener('submit', event => {
-            event.preventDefault();
-            const now = date.format(new Date());
-            today.textContent = now;
-            expenses.unshift({
-                description: description.value.trim(),
-                cents: Math.round(amount.valueAsNumber * 100),
-                date: now
-            });
-            try {
-                if (!notice.textContent) localStorage.setItem(storageKey, JSON.stringify(expenses));
-            } catch {
-                notice.textContent = 'Storage unavailable. New expenses will be lost when you reload.';
-            }
-            renderExpenses();
-            form.reset();
-            description.focus();
-        });
-
-        renderExpenses();
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
